@@ -1,0 +1,68 @@
+# =============================================================================
+# BENZ CATALOG BACKEND ENVIRONMENT CONFIGURATION
+# =============================================================================
+# This file contains environment variables used directly by the application.
+# All variables are now accessed via process.env calls instead of a config layer.
+
+# =============================================================================
+# SERVER CONFIGURATION
+# =============================================================================
+# PORT: Server port number (default: 5000 if not specified)
+PORT=4002
+
+# NODE_ENV: Application environment (development/production)
+# Used for: Error handling, logging, CORS configuration
+NODE_ENV=production
+
+# =============================================================================
+# URL CONFIGURATION
+# =============================================================================
+# FRONTEND_URL: Frontend application URL for CORS configuration
+FRONTEND_URL=http://localhost:3011
+
+# BACKEND_URL: Backend server URL used for image URLs and health check logging
+BACKEND_URL=http://localhost:4002
+
+# =============================================================================
+# DATABASE CONFIGURATION
+# =============================================================================
+# MONGODB_URI: Complete MongoDB connection string
+# Used directly by mongoose.connect() in server.js
+# For local development without authentication:
+MONGODB_URI=mongodb://localhost:27017/benz_catalog
+#MONGODB_URI=mongodb://admin:Niki%40%230116@mongo.wyze.pro:27017/benzz?authSource=admin
+
+# For production with authentication (uncomment and configure):
+# MONGODB_URI=mongodb://username:password@host:port/database?authSource=admin&ssl=true
+
+# =============================================================================
+# EMAIL CONFIGURATION
+# =============================================================================
+# SMTP settings for nodemailer (used in contact.js and enquiries.js)
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=gpinnstaff01@gmail.com
+SMTP_PASS=jysbowstbyaqpktv
+
+# Admin email address for receiving notifications
+ADMIN_EMAIL=gpinnstaff01@gmail.com
+
+# =============================================================================
+# JWT AUTHENTICATION
+# =============================================================================
+# JWT_SECRET: Secret key for signing JWT tokens (used in auth.js)
+# IMPORTANT: Change this to a strong, unique secret in production
+JWT_SECRET=your_super_secret_jwt_key_here_change_in_production_2024
+
+# JWT_EXPIRE: JWT token expiration time (default: 30d)
+JWT_EXPIRE=7d
+
+# JWT_COOKIE_EXPIRE: JWT cookie expiration in days (default: 30)
+JWT_COOKIE_EXPIRE=7
+
+# =============================================================================
+# API SECURITY (OPTIONAL)
+# =============================================================================
+# VALID_API_KEYS: Comma-separated list of valid API keys for external integrations
+# Used in auth.js middleware for validateApiKey function
+# VALID_API_KEYS=key1,key2,key3
